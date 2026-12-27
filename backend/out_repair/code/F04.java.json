@@ -1,0 +1,6 @@
+{
+  "code": "import java.util.Scanner;\n\npublic class Main {\n    public static void main(String[] args) {\n        Scanner scanner = new Scanner(System.in);\n        if (scanner.hasNext()) {\n            String s = scanner.next();\n            char[] chars = s.toCharArray();\n            int left = 0;\n            int right = chars.length - 1;\n            while (left < right) {\n                char temp = chars[left];\n                chars[left] = chars[right];\n                chars[right] = temp;\n                left++;\n                right--;\n            }\n            String reversed = new String(chars);\n            System.out.println(reversed);\n        }\n        scanner.close();\n    }\n}",
+  "parsed": true,
+  "model": "gemini-flash-lite-latest",
+  "genMs": 8882
+}

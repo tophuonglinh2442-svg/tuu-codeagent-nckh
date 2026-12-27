@@ -1,0 +1,6 @@
+{
+  "code": "import sys\n\n\nclass TreeNode:\n\n  def __init__(self, val=0, left=None, right=None):\n    self.val = val\n    self.left = left\n    self.right = right\n\n\ndef build_tree(tokens):\n  if not tokens or tokens[0] == \"null\":\n    return None\n  root = TreeNode(int(tokens[0]))\n  queue = [root]\n  i = 1\n  while i < len(tokens):\n    curr = queue.pop(0)\n    if i < len(tokens) and tokens[i] != \"null\":\n      curr.left = TreeNode(int(tokens[i]))\n      queue.append(curr.left)\n    i += 1\n    if i < len(tokens) and tokens[i] != \"null\":\n      curr.right = TreeNode(int(tokens[i]))\n      queue.append(curr.right)\n    i += 1\n  return root\n\n\ndef is_valid_bst(node, min_val, max_val):\n  if node is None:\n    return True\n  if (min_val is not None and node.val <= min_val) or (\n      max_val is not None and node.val >= max_val\n  ):\n    return False\n  return is_valid_bst(node.left, min_val, node.val) and is_valid_bst(\n      node.right, node.val, max_val\n  )\n\n\ndef main():\n  lines = sys.stdin.read().split()\n  if not lines:\n    return\n  k = int(lines[0])\n  tokens = lines[1:]\n  root = build_tree(tokens)\n  if is_valid_bst(root, None, None):\n    print(\"YES\")\n  else:\n    print(\"NO\")\n\n\nif __name__ == \"__main__\":\n  main()",
+  "parsed": true,
+  "model": "gemini-flash-lite-latest",
+  "genMs": 6450
+}

@@ -1,0 +1,6 @@
+{
+  "code": "#include <iostream>\n\nusing namespace std;\n\nbool isPowerOfTwo(long long n) {\n    if (n == 1) {\n        return true;\n    }\n    if (n <= 0 || n % 2 != 0) {\n        return false;\n    }\n    return isPowerOfTwo(n / 2);\n}\n\nint main() {\n    long long n;\n    cin >> n;\n    if (isPowerOfTwo(n)) {\n        cout << \"YES\";\n    } else {\n        cout << \"NO\";\n    }\n    return 0;\n}",
+  "parsed": true,
+  "model": "gemini-flash-lite-latest",
+  "genMs": 8399
+}

@@ -1,0 +1,6 @@
+{
+  "code": "const readline = require('readline');\n\nconst rl = readline.createInterface({\n  input: process.stdin,\n  output: process.stdout\n});\n\nfunction generateParenthesis(n) {\n  const result = [];\n  \n  function backtrack(current, open, close) {\n    if (current.length === 2 * n) {\n      result.push(current);\n      return;\n    }\n    \n    if (open < n) {\n      backtrack(current + '(', open + 1, close);\n    }\n    \n    if (close < open) {\n      backtrack(current + ')', open, close + 1);\n    }\n  }\n  \n  backtrack('', 0, 0);\n  return result;\n}\n\nrl.question('', (answer) => {\n  const n = parseInt(answer.trim(), 10);\n  const combinations = generateParenthesis(n);\n  \n  for (let i = 0; i < combinations.length; i++) {\n    console.log(combinations[i]);\n  }\n  \n  rl.close();\n});",
+  "parsed": true,
+  "model": "gemini-flash-lite-latest",
+  "genMs": 23409
+}

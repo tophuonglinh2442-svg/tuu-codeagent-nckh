@@ -1,0 +1,6 @@
+{
+  "code": "import sys\nimport heapq\n\ndef solve():\n    input_data = sys.stdin.read().split()\n    if not input_data:\n        return\n    \n    n = int(input_data[0])\n    m = int(input_data[1])\n    \n    adj = [[] for _ in range(n + 1)]\n    idx = 2\n    for _ in range(m):\n        u = int(input_data[idx])\n        v = int(input_data[idx+1])\n        w = int(input_data[idx+2])\n        idx += 3\n        adj[u].append((v, w))\n        adj[v].append((u, w))\n        \n    s = int(input_data[idx])\n    t = int(input_data[idx+1])\n    \n    dist = [float('inf')] * (n + 1)\n    dist[s] = 0\n    \n    pq = [(0, s)]\n    \n    while pq:\n        d, u = heapq.heappop(pq)\n        \n        if d > dist[u]:\n            continue\n            \n        if u == t:\n            break\n            \n        for v, weight in adj[u]:\n            if dist[u] + weight < dist[v]:\n                dist[v] = dist[u] + weight\n                heapq.heappush(pq, (dist[v], v))\n                \n    if dist[t] == float('inf'):\n        print(-1)\n    else:\n        print(dist[t])\n\nif __name__ == '__main__':\n    solve()",
+  "parsed": true,
+  "model": "gemini-flash-lite-latest",
+  "genMs": 6229
+}

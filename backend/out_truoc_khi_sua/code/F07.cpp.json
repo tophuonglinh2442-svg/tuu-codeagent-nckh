@@ -1,0 +1,6 @@
+{
+  "code": "#include <iostream>\n\nusing namespace std;\n\nint fibonacci(int n) {\n    if (n <= 1) {\n        return n;\n    }\n    int a = fibonacci(n - 1);\n    int b = fibonacci(n - 2);\n    return a + b;\n}\n\nint main() {\n    int n;\n    cin >> n;\n    int result = fibonacci(n);\n    cout << result << endl;\n    return 0;\n}",
+  "parsed": true,
+  "model": "gemini-flash-lite-latest",
+  "genMs": 26181
+}

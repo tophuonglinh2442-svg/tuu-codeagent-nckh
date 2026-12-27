@@ -1,0 +1,9 @@
+﻿group,lang,problems,compilationRate,testPassRate,problemPassRate
+"ALL","java","50","98.0","98.3","98.0"
+"basic","java","20","100.0","100.0","100.0"
+"medium","java","20","95.0","95.9","95.0"
+"advanced","java","10","100.0","100.0","100.0"
+"dp","java","15","100.0","100.0","100.0"
+"foundation","java","10","100.0","100.0","100.0"
+"graph","java","14","100.0","100.0","100.0"
+"tree","java","11","90.9","91.2","90.9"

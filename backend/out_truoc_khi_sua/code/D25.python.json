@@ -1,0 +1,6 @@
+{
+  "code": "import sys\n\ndef solve():\n    input_data = sys.stdin.read().split()\n    if not input_data:\n        return\n    \n    n = int(input_data[0])\n    c = int(input_data[1])\n    \n    items = []\n    idx = 2\n    for _ in range(n):\n        w = int(input_data[idx])\n        v = int(input_data[idx+1])\n        items.append((w, v))\n        idx += 2\n        \n    max_v = sum(v for _, v in items)\n    INF = float('inf')\n    dp = [INF] * (max_v + 1)\n    dp[0] = 0\n    \n    for w, v in items:\n        for val in range(max_v, v - 1, -1):\n            if dp[val - v] != INF:\n                if dp[val - v] + w < dp[val]:\n                    dp[val] = dp[val - v] + w\n                    \n    ans = 0\n    for val in range(max_v, -1, -1):\n        if dp[val] <= c:\n            ans = val\n            break\n            \n    print(ans)\n\nif __name__ == '__main__':\n    solve()",
+  "parsed": true,
+  "model": "gemini-flash-lite-latest",
+  "genMs": 49596
+}

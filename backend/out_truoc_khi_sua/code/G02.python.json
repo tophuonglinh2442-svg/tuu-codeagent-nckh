@@ -1,0 +1,6 @@
+{
+  "code": "import sys\n\ndef solve():\n    input_data = sys.stdin.read().split()\n    if not input_data:\n        return\n    \n    n = int(input_data[0])\n    m = int(input_data[1])\n    \n    adj = [[] for _ in range(n + 1)]\n    idx = 2\n    for _ in range(m):\n        u = int(input_data[idx])\n        v = int(input_data[idx+1])\n        adj[u].append(v)\n        adj[v].append(u)\n        idx += 2\n        \n    s = int(input_data[idx])\n    \n    for i in range(1, n + 1):\n        adj[i].sort()\n        \n    visited = [False] * (n + 1)\n    result = []\n    \n    def dfs(u):\n        visited[u] = True\n        result.append(str(u))\n        for v in adj[u]:\n            if not visited[v]:\n                dfs(v)\n                \n    dfs(s)\n    print(\" \".join(result))\n\nif __name__ == '__main__':\n    solve()",
+  "parsed": true,
+  "model": "gemini-flash-lite-latest",
+  "genMs": 3515
+}

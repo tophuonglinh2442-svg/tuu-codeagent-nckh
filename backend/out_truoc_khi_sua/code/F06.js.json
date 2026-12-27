@@ -1,0 +1,6 @@
+{
+  "code": "const readline = require('readline');\n\nconst rl = readline.createInterface({\n  input: process.stdin,\n  output: process.stdout\n});\n\nlet s = '';\nlet t = '';\nlet step = 0;\n\nrl.question('', (answer1) => {\n  s = answer1.trim();\n  rl.question('', (answer2) => {\n    t = answer2.trim();\n    rl.close();\n    \n    if (s.length !== t.length) {\n      console.log('NO');\n      return;\n    }\n    \n    const count = {};\n    for (let i = 0; i < s.length; i++) {\n      const charS = s[i];\n      const charT = t[i];\n      count[charS] = (count[charS] || 0) + 1;\n      count[charT] = (count[charT] || 0) - 1;\n    }\n    \n    let isAnagram = true;\n    for (const key in count) {\n      if (count[key] !== 0) {\n        isAnagram = false;\n        break;\n      }\n    }\n    \n    if (isAnagram) {\n      console.log('YES');\n    } else {\n      console.log('NO');\n    }\n  });\n});",
+  "parsed": true,
+  "model": "gemini-flash-lite-latest",
+  "genMs": 18734
+}

@@ -1,0 +1,6 @@
+{
+  "code": "import java.util.Scanner;\n\npublic class Main {\n    public static void main(String[] args) {\n        Scanner scanner = new Scanner(System.in);\n        int n = scanner.nextInt();\n        scanner.close();\n        generate(0, 0, n, \"\");\n    }\n\n    private static void generate(int open, int close, int n, String current) {\n        if (current.length() == 2 * n) {\n            System.out.println(current);\n            return;\n        }\n        if (open < n) {\n            generate(open + 1, close, n, current + \"(\");\n        }\n        if (close < open) {\n            generate(open, close + 1, n, current + \")\");\n        }\n    }\n}",
+  "parsed": true,
+  "model": "gemini-flash-lite-latest",
+  "genMs": 8315
+}

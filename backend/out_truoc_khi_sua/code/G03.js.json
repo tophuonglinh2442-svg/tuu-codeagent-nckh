@@ -1,0 +1,6 @@
+{
+  "code": "const readline = require('readline');\n\nconst rl = readline.createInterface({\n  input: process.stdin,\n  output: process.stdout\n});\n\nlet lines = [];\n\nrl.on('line', (line) => {\n  const trimmed = line.trim();\n  if (trimmed.length > 0) {\n    lines.push(trimmed);\n  }\n});\n\nrl.on('close', () => {\n  if (lines.length === 0) return;\n  const tokens = lines.join(' ').split(/\\s+/);\n  let ptr = 0;\n  const n = parseInt(tokens[ptr++], 10);\n  const m = parseInt(tokens[ptr++], 10);\n  const adj = Array.from({ length: n + 1 }, () => []);\n  for (let i = 0; i < m; i++) {\n    const u = parseInt(tokens[ptr++], 10);\n    const v = parseInt(tokens[ptr++], 10);\n    adj[u].push(v);\n    adj[v].push(u);\n  }\n  const visited = new Array(n + 1).fill(false);\n  let count = 0;\n  for (let i = 1; i <= n; i++) {\n    if (!visited[i]) {\n      count++;\n      const queue = [i];\n      visited[i] = true;\n      let head = 0;\n      while (head < queue.length) {\n        const u = queue[head++];\n        for (const v of adj[u]) {\n          if (!visited[v]) {\n            visited[v] = true;\n            queue.push(v);\n          }\n        }\n      }\n    }\n  }\n  console.log(count);\n});",
+  "parsed": true,
+  "model": "gemini-flash-latest",
+  "genMs": 17890
+}

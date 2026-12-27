@@ -1,0 +1,6 @@
+{
+  "code": "const readline = require('readline');\n\nconst rl = readline.createInterface({\n  input: process.stdin,\n  output: process.stdout\n});\n\nlet lines = [];\n\nrl.on('line', (line) => {\n  if (line.trim() !== '') {\n    lines.push(line.trim());\n  }\n});\n\nrl.on('close', () => {\n  if (lines.length === 0) return;\n  \n  let firstLine = lines[0].split(/\\s+/);\n  let M = parseInt(firstLine[0]);\n  let N = parseInt(firstLine[1]);\n  \n  let grid = [];\n  let lineIndex = 1;\n  \n  for (let i = 0; i < M; i++) {\n    if (lineIndex < lines.length) {\n      let row = lines[lineIndex].split(/\\s+/).map(Number);\n      grid.push(row);\n      lineIndex++;\n    }\n  }\n  \n  let dp = Array.from({ length: M }, () => Array(N).fill(0));\n  \n  dp[0][0] = grid[0][0];\n  \n  for (let j = 1; j < N; j++) {\n    dp[0][j] = dp[0][j - 1] + grid[0][j];\n  }\n  \n  for (let i = 1; i < M; i++) {\n    dp[i][0] = dp[i - 1][0] + grid[i][0];\n  }\n  \n  for (let i = 1; i < M; i++) {\n    for (let j = 1; j < N; j++) {\n      let minPrev = Math.min(dp[i - 1][j], dp[i][j - 1]);\n      dp[i][j] = minPrev + grid[i][j];\n    }\n  }\n  \n  console.log(dp[M - 1][N - 1]);\n});",
+  "parsed": true,
+  "model": "gemini-flash-lite-latest",
+  "genMs": 10619
+}

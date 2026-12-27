@@ -1,0 +1,6 @@
+{
+  "code": "const readline = require('readline');\n\nconst rl = readline.createInterface({\n  input: process.stdin,\n  output: process.stdout\n});\n\nlet inputLines = [];\n\nrl.on('line', (line) => {\n  inputLines.push(line.trim());\n});\n\nrl.on('close', () => {\n  if (inputLines.length < 2) {\n    return;\n  }\n  \n  let n = parseInt(inputLines[0], 10);\n  let arr = inputLines[1].split(/\\s+/).map(Number);\n  \n  let insertPos = 0;\n  \n  for (let i = 0; i < n; i++) {\n    if (arr[i] !== 0) {\n      arr[insertPos] = arr[i];\n      insertPos++;\n    }\n  }\n  \n  while (insertPos < n) {\n    arr[insertPos] = 0;\n    insertPos++;\n  }\n  \n  console.log(arr.join(' '));\n});",
+  "parsed": true,
+  "model": "gemini-flash-lite-latest",
+  "genMs": 8972
+}

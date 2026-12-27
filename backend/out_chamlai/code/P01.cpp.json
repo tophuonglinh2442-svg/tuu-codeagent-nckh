@@ -1,0 +1,6 @@
+{
+  "code": "#include <iostream>\n\nusing namespace std;\n\nint main() {\n    int n;\n    cin >> n;\n    long long sum = 0;\n    int max_val;\n    for (int i = 0; i < n; ++i) {\n        int x;\n        cin >> x;\n        sum += x;\n        if (i == 0 || x > max_val) {\n            max_val = x;\n        }\n    }\n    cout << sum << \" \" << max_val << endl;\n    return 0;\n}",
+  "parsed": true,
+  "model": "gemini-flash-lite-latest",
+  "genMs": 73022
+}

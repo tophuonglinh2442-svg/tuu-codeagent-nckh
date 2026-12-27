@@ -1,0 +1,6 @@
+{
+  "code": "#iostream\n#vector\n#algorithm\n#climits\n\nusing namespace std;\n\nint main() {\n    ios_base::sync_with_stdio(false);\n    cin.tie(NULL);\n    int n;\n    cin >> n;\n    vector<int> p(n + 1);\n    for (int i = 0; i <= n; i++) {\n        cin >> p[i];\n    }\n    vector<vector<long long>> dp(n + 1, vector<long long>(n + 1, 0));\n    for (int len = 2; len <= n; len++) {\n        for (int i = 1; i <= n - len + 1; i++) {\n            int j = i + len - 1;\n            dp[i][j] = LLONG_MAX;\n            for (int k = i; k < j; k++) {\n                long long cost = dp[i][k] + dp[k + 1][j] + (long long)p[i - 1] * p[k] * p[j];\n                dp[i][j] = min(dp[i][j], cost);\n            }\n        }\n    }\n    cout << dp[1][n] << \"\\n\";\n    return 0;\n}",
+  "parsed": true,
+  "model": "gemini-flash-lite-latest",
+  "genMs": 8043
+}

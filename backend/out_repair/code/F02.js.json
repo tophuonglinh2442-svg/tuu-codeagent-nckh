@@ -1,0 +1,6 @@
+{
+  "code": "const readline = require('readline');\n\nconst rl = readline.createInterface({\n  input: process.stdin,\n  output: process.stdout\n});\n\nlet n = 0;\nlet prices = [];\n\nrl.question('', (answer1) => {\n  n = parseInt(answer1.trim());\n  rl.question('', (answer2) => {\n    prices = answer2.trim().split(/\\s+/).map(Number);\n    \n    let minPrice = prices[0];\n    let maxProfit = 0;\n    \n    for (let i = 1; i < n; i++) {\n      let currentPrice = prices[i];\n      let potentialProfit = currentPrice - minPrice;\n      \n      if (potentialProfit > maxProfit) {\n        maxProfit = potentialProfit;\n      }\n      \n      if (currentPrice < minPrice) {\n        minPrice = currentPrice;\n      }\n    }\n    \n    console.log(maxProfit);\n    rl.close();\n  });\n});",
+  "parsed": true,
+  "model": "gemini-flash-lite-latest",
+  "genMs": 38403
+}

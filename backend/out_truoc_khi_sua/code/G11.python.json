@@ -1,0 +1,6 @@
+{
+  "code": "import sys\nimport heapq\n\ndef solve():\n    input_data = sys.stdin.read().split()\n    if not input_data:\n        return\n    N = int(input_data[0])\n    M = int(input_data[1])\n    idx = 2\n    adj = [[] for _ in range(N + 1)]\n    for _ in range(M):\n        u = int(input_data[idx])\n        v = int(input_data[idx+1])\n        w = int(input_data[idx+2])\n        idx += 3\n        adj[u].append((w, v))\n        adj[v].append((w, u))\n    S = int(input_data[idx])\n    visited = [False] * (N + 1)\n    min_heap = []\n    visited[S] = True\n    for w, v in adj[S]:\n        heapq.heappush(min_heap, (w, v))\n    total_weight = 0\n    count = 1\n    while min_heap and count < N:\n        w, u = heapq.heappop(min_heap)\n        if visited[u]:\n            continue\n        visited[u] = True\n        total_weight += w\n        count += 1\n        for weight, v in adj[u]:\n            if not visited[v]:\n                heapq.heappush(min_heap, (weight, v))\n    print(total_weight)\n\nif __name__ == '__main__':\n    solve()",
+  "parsed": true,
+  "model": "gemini-flash-lite-latest",
+  "genMs": 8093
+}

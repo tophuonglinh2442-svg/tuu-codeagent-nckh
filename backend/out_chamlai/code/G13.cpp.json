@@ -1,0 +1,6 @@
+{
+  "code": "#iostream\n#vector\n#queue\n#algorithm\n\nusing namespace std;\n\nconst long long INF = 1e18;\n\nstruct Edge {\n    int u;\n    int v;\n    long long w;\n};\n\nint main() {\n    ios_base::sync_with_stdio(false);\n    cin.tie(NULL);\n    int n;\n    int m;\n    cin >> n >> m;\n    vector<Edge> edges(m);\n    for (int i = 0; i < m; ++i) {\n        cin >> edges[i].u >> edges[i].v >> edges[i].w;\n    }\n    int s;\n    int t;\n    int k;\n    cin >> s >> t >> k;\n    vector<vector<long long>> dp(n + 1, vector<long long>(k + 1, INF));\n    dp[s][0] = 0;\n    for (int j = 1; j <= k; ++j) {\n        for (int i = 1; i <= n; ++i) {\n            dp[i][j] = dp[i][j - 1];\n        }\n        for (int i = 0; i < m; ++i) {\n            int u = edges[i].u;\n            int v = edges[i].v;\n            long long w = edges[i].w;\n            if (dp[u][j - 1] != INF) {\n                dp[v][j] = min(dp[v][j], dp[u][j - 1] + w);\n            }\n        }\n    }\n    long long ans = INF;\n    for (int j = 0; j <= k; ++j) {\n        ans = min(ans, dp[t][j]);\n    }\n    if (ans == INF) {\n        cout << -1 << \"\\n\";\n    } else {\n        cout << ans << \"\\n\";\n    }\n    return 0;\n}",
+  "parsed": true,
+  "model": "gemini-flash-lite-latest",
+  "genMs": 7593
+}

@@ -1,0 +1,6 @@
+{
+  "code": "import java.util.Scanner;\nimport java.util.ArrayList;\nimport java.util.Collections;\n\npublic class Main {\n    public static void main(String[] args) {\n        Scanner scanner = new Scanner(System.in);\n        if (!scanner.hasNextInt()) {\n            return;\n        }\n        int n = scanner.nextInt();\n        int[] a = new int[n];\n        for (int i = 0; i < n; i++) {\n            a[i] = scanner.nextInt();\n        }\n        scanner.close();\n\n        ArrayList<Integer> tails = new ArrayList<>();\n        for (int x : a) {\n            int idx = Collections.binarySearch(tails, x);\n            if (idx < 0) {\n                idx = -idx - 1;\n            }\n            if (idx == tails.size()) {\n                tails.add(x);\n            } else {\n                tails.set(idx, x);\n            }\n        }\n\n        System.out.println(tails.size());\n    }\n}",
+  "parsed": true,
+  "model": "gemini-flash-lite-latest",
+  "genMs": 8199
+}

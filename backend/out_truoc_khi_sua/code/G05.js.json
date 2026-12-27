@@ -1,0 +1,6 @@
+{
+  "code": "const readline = require('readline');\n\nconst rl = readline.createInterface({\n  input: process.stdin,\n  output: process.stdout\n});\n\nlet lines = [];\n\nrl.on('line', (line) => {\n  if (line.trim() !== '') {\n    lines.push(line.trim());\n  }\n});\n\nrl.on('close', () => {\n  if (lines.length === 0) return;\n  \n  let firstLine = lines[0].split(/\\s+/);\n  let N = parseInt(firstLine[0]);\n  let M = parseInt(firstLine[1]);\n  \n  let adj = Array.from({ length: N + 1 }, () => []);\n  \n  for (let i = 1; i <= M; i++) {\n    if (i < lines.length) {\n      let edge = lines[i].split(/\\s+/);\n      let u = parseInt(edge[0]);\n      let v = parseInt(edge[1]);\n      adj[u].push(v);\n      adj[v].push(u);\n    }\n  }\n  \n  let visited = Array(N + 1).fill(false);\n  let hasCycle = false;\n  \n  function dfs(u, p) {\n    visited[u] = true;\n    for (let v of adj[u]) {\n      if (v === p) continue;\n      if (visited[v]) {\n        hasCycle = true;\n        return;\n      }\n      dfs(v, u);\n      if (hasCycle) return;\n    }\n  }\n  \n  for (let i = 1; i <= N; i++) {\n    if (!visited[i]) {\n      dfs(i, -1);\n      if (hasCycle) break;\n    }\n  }\n  \n  if (hasCycle) {\n    console.log('YES');\n  } else {\n    console.log('NO');\n  }\n});",
+  "parsed": true,
+  "model": "gemini-flash-lite-latest",
+  "genMs": 7056
+}

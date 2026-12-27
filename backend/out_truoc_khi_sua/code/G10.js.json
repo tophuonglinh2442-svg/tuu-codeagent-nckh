@@ -1,0 +1,6 @@
+{
+  "code": "const readline = require('readline');\n\nconst rl = readline.createInterface({\n  input: process.stdin,\n  output: process.stdout\n});\n\nlet lines = [];\n\nrl.on('line', (line) => {\n  if (line.trim() !== '') {\n    lines.push(line.trim());\n  });\n});\n\nrl.on('close', () => {\n  if (lines.length === 0) return;\n  \n  let firstLine = lines[0].split(/\\s+/);\n  let N = parseInt(firstLine[0]);\n  let M = parseInt(firstLine[1]);\n  \n  let adj = Array.from({ length: N + 1 }, () => []);\n  let inDegree = Array(N + 1).fill(0);\n  \n  for (let i = 1; i <= M; i++) {\n    if (i >= lines.length) break;\n    let parts = lines[i].split(/\\s+/);\n    let u = parseInt(parts[0]);\n    let v = parseInt(parts[1]);\n    adj[u].push(v);\n    inDegree[v]++;\n  }\n  \n  let queue = [];\n  for (let i = 1; i <= N; i++) {\n    if (inDegree[i] === 0) {\n      queue.push(i);\n    }\n  }\n  \n  let count = 0;\n  let head = 0;\n  \n  while (head < queue.length) {\n    let u = queue[head];\n    head++;\n    count++;\n    \n    for (let i = 0; i < adj[u].length; i++) {\n      let v = adj[u][i];\n      inDegree[v]--;\n      if (inDegree[v] === 0) {\n        queue.push(v);\n      }\n    }\n  }\n  \n  if (count === N) {\n    console.log('YES');\n  } else {\n    console.log('NO');\n  }\n});",
+  "parsed": true,
+  "model": "gemini-flash-lite-latest",
+  "genMs": 6989
+}

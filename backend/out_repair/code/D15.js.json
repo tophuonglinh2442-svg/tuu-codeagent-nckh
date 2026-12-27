@@ -1,0 +1,6 @@
+{
+  "code": "const readline = require('readline');\n\nconst rl = readline.createInterface({\n  input: process.stdin,\n  output: process.stdout\n});\n\nrl.question('', (answer) => {\n  const n = parseInt(answer.trim(), 10);\n  \n  if (n <= 1) {\n    console.log(1);\n    rl.close();\n    return;\n  }\n  \n  let prev2 = 1;\n  let prev1 = 1;\n  let current = 0;\n  \n  for (let i = 2; i <= n; i++) {\n    current = prev1 + prev2;\n    prev2 = prev1;\n    prev1 = current;\n  }\n  \n  console.log(current);\n  rl.close();\n});",
+  "parsed": true,
+  "model": "gemini-flash-lite-latest",
+  "genMs": 11060
+}

@@ -1,0 +1,6 @@
+{
+  "code": "import java.util.Scanner;\n\npublic class Main {\n    public static void main(String[] args) {\n        Scanner scanner = new Scanner(System.in);\n        if (!scanner.hasNextInt()) {\n            return;\n        }\n        int n = scanner.nextInt();\n        int[] prices = new int[n];\n        for (int i = 0; i < n; i++) {\n            prices[i] = scanner.nextInt();\n        }\n        scanner.close();\n        \n        if (n <= 1) {\n            System.out.println(0);\n            return;\n        }\n        \n        int minPrice = prices[0];\n        int maxProfit = 0;\n        \n        for (int i = 1; i < n; i++) {\n            if (prices[i] < minPrice) {\n                minPrice = prices[i];\n            } else {\n                int currentProfit = prices[i] - minPrice;\n                if (currentProfit > maxProfit) {\n                    maxProfit = currentProfit;\n                }\n            }\n        }\n        \n        System.out.println(maxProfit);\n    }\n}",
+  "parsed": true,
+  "model": "gemini-flash-lite-latest",
+  "genMs": 20074
+}

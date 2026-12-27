@@ -1,0 +1,6 @@
+{
+  "code": "import sys\n\ndef count_ways(n: int) -> int:\n    if n <= 1:\n        return 1\n    dp = [0] * (n + 1)\n    dp[0] = 1\n    dp[1] = 1\n    for i in range(2, n + 1):\n        dp[i] = dp[i - 1] + dp[i - 2]\n    return dp[n]\n\ndef main():\n    input_data = sys.stdin.read().split()\n    if not input_data:\n        return\n    n = int(input_data[0])\n    result = count_ways(n)\n    print(result)\n\nif __name__ == '__main__':\n    main()",
+  "parsed": true,
+  "model": "gemini-flash-lite-latest",
+  "genMs": 8135
+}

@@ -1,0 +1,6 @@
+{
+  "code": "#include <iostream>\n#include <vector>\n\nusing namespace std;\n\nint main() {\n    ios_base::sync_with_stdio(false);\n    cin.tie(NULL);\n    int n;\n    cin >> n;\n    vector<int> a(n);\n    for (int i = 0; i < n; ++i) {\n        cin >> a[i];\n    }\n    vector<int> dp(n, 1);\n    vector<int> trace(n, -1);\n    int max_len = 0;\n    int last_idx = 0;\n    for (int i = 0; i < n; ++i) {\n        for (int j = 0; j < i; ++j) {\n            if (a[i] > a[j]) {\n                if (dp[j] + 1 > dp[i]) {\n                    dp[i] = dp[j] + 1;\n                    trace[i] = j;\n                }\n            }\n        }\n        if (dp[i] > max_len) {\n            max_len = dp[i];\n            last_idx = i;\n        }\n    }\n    vector<int> result;\n    int curr = last_idx;\n    while (curr != -1) {\n        result.push_back(a[curr]);\n        curr = trace[curr];\n    }\n    cout << max_len << \"\\n\";\n    for (int i = result.size() - 1; i >= 0; --i) {\n        cout << result[i] << (i == 0 ? \"\" : \" \");\n    }\n    cout << \"\\n\";\n    return 0;\n}",
+  "parsed": true,
+  "model": "gemini-flash-lite-latest",
+  "genMs": 4835
+}

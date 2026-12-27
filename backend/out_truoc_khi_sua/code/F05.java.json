@@ -1,0 +1,6 @@
+{
+  "code": "import java.util.Scanner;\n\npublic class Main {\n    public static void main(String[] args) {\n        Scanner scanner = new Scanner(System.in);\n        if (!scanner.hasNextLine()) {\n            return;\n        }\n        String s = scanner.nextLine();\n        boolean result = isPalindrome(s);\n        if (result) {\n            System.out.println(\"YES\");\n        } else {\n            System.out.println(\"NO\");\n        }\n    }\n\n    public static boolean isPalindrome(String s) {\n        int left = 0;\n        int right = s.length() - 1;\n        while (left < right) {\n            char cLeft = s.charAt(left);\n            char cRight = s.charAt(right);\n            if (!Character.isLetterOrDigit(cLeft)) {\n                left++;\n            } else if (!Character.isLetterOrDigit(cRight)) {\n                right--;\n            } else {\n                if (Character.toLowerCase(cLeft) != Character.toLowerCase(cRight)) {\n                    return false;\n                }\n                left++;\n                right--;\n            }\n        }\n        return true;\n    }\n}",
+  "parsed": true,
+  "model": "gemini-flash-lite-latest",
+  "genMs": 4172
+}

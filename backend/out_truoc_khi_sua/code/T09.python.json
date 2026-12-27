@@ -1,0 +1,6 @@
+{
+  "code": "import sys\n\n\nclass TreeNode:\n\n    def __init__(self, val=0, left=None, right=None):\n        self.val = val\n        self.left = left\n        self.right = right\n\n\ndef build_tree(nodes):\n    if not nodes or nodes[0] == 'null':\n        return None\n    root = TreeNode(int(nodes[0]))\n    queue = [root]\n    i = 1\n    while queue and i < len(nodes):\n        current = queue.pop(0)\n        if i < len(nodes) and nodes[i] != 'null':\n            current.left = TreeNode(int(nodes[i]))\n            queue.append(current.left)\n        i += 1\n        if i < len(nodes) and nodes[i] != 'null':\n            current.right = TreeNode(int(nodes[i]))\n            queue.append(current.right)\n        i += 1\n    return root\n\n\ndef in_order_traversal(root, result):\n    if not root:\n        return\n    in_order_traversal(root.left, result)\n    result.append(root.val)\n    in_order_traversal(root.right, result)\n\n\ndef main():\n    lines = sys.stdin.read().splitlines()\n    if not lines:\n        return\n    n = int(lines[0].strip())\n    nodes = lines[1].strip().split()\n    k = int(lines[2].strip())\n    root = build_tree(nodes)\n    result = []\n    in_order_traversal(root, result)\n    print(result[k - 1])\n\n\nif __name__ == '__main__':\n    main()",
+  "parsed": true,
+  "model": "gemini-flash-lite-latest",
+  "genMs": 6182
+}

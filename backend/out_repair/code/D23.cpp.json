@@ -1,0 +1,6 @@
+{
+  "code": "#iostream\n#string\n#vector\n#algorithm\n\nusing namespace std;\n\nint main() {\n    ios_base::sync_with_stdio(false);\n    cin.tie(NULL);\n    \n    string A;\n    string B;\n    if (!(cin >> A >> B)) return 0;\n    \n    int n = A.length();\n    int m = B.length();\n    \n    vector<vector<int>> dp(n + 1, vector<int>(m + 1));\n    \n    for (int i = 0; i <= n; i++) {\n        dp[i][0] = i;\n    }\n    \n    for (int j = 0; j <= m; j++) {\n        dp[0][j] = j;\n    }\n    \n    for (int i = 1; i <= n; i++) {\n        for (int j = 1; j <= m; j++) {\n            if (A[i - 1] == B[j - 1]) {\n                dp[i][j] = dp[i - 1][j - 1];\n            } else {\n                int insertOp = dp[i][j - 1];\n                int deleteOp = dp[i - 1][j];\n                int replaceOp = dp[i - 1][j - 1];\n                dp[i][j] = 1 + min({insertOp, deleteOp, replaceOp});\n            }\n        }\n    }\n    \n    cout << dp[n][m] << \"\\n\";\n    \n    return 0;\n}",
+  "parsed": true,
+  "model": "gemini-flash-lite-latest",
+  "genMs": 13941
+}

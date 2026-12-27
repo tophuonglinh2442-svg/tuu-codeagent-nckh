@@ -1,0 +1,6 @@
+{
+  "code": "const readline = require('readline');\n\nconst rl = readline.createInterface({\n  input: process.stdin,\n  output: process.stdout\n});\n\nlet inputLines = [];\n\nrl.on('line', (line) => {\n  if (line.trim() !== '') {\n    inputLines.push(line.trim());\n  }\n});\n\nrl.on('close', () => {\n  if (inputLines.length < 2) return;\n  \n  const n = parseInt(inputLines[0], 10);\n  const arr = inputLines[1].split(/\\s+/).map(Number);\n  \n  if (n === 0) {\n    console.log(0);\n    console.log('');\n    return;\n  }\n  \n  const dp = new Array(n).fill(1);\n  const prev = new Array(n).fill(-1);\n  \n  let maxLength = 1;\n  let maxIndex = 0;\n  \n  for (let i = 1; i < n; i++) {\n    for (let j = 0; j < i; j++) {\n      if (arr[i] > arr[j]) {\n        if (dp[j] + 1 > dp[i]) {\n          dp[i] = dp[j] + 1;\n          prev[i] = j;\n        }\n      }\n    }\n    if (dp[i] > maxLength) {\n      maxLength = dp[i];\n      maxIndex = i;\n    }\n  }\n  \n  let lis = [];\n  let curr = maxIndex;\n  \n  while (curr !== -1) {\n    lis.push(arr[curr]);\n    curr = prev[curr];\n  }\n  \n  lis.reverse();\n  \n  console.log(maxLength);\n  console.log(lis.join(' '));\n});",
+  "parsed": true,
+  "model": "gemini-flash-lite-latest",
+  "genMs": 8140
+}

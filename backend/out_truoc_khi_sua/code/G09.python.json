@@ -1,0 +1,6 @@
+{
+  "code": "import sys\nimport heapq\n\ndef main():\n    input_data = sys.stdin.read().split()\n    if not input_data:\n        return\n    \n    n = int(input_data[0])\n    m = int(input_data[1])\n    \n    adj = [[] for _ in range(n + 1)]\n    in_degree = [0] * (n + 1)\n    \n    idx = 2\n    for _ in range(m):\n        u = int(input_data[idx])\n        v = int(input_data[idx+1])\n        adj[u].append(v)\n        in_degree[v] += 1\n        idx += 2\n        \n    heap = []\n    for i in range(1, n + 1):\n        if in_degree[i] == 0:\n            heapq.heappush(heap, i)\n            \n    topo_order = []\n    while heap:\n        u = heapq.heappop(heap)\n        topo_order.append(u)\n        for v in adj[u]:\n            in_degree[v] -= 1\n            if in_degree[v] == 0:\n                heapq.heappush(heap, v)\n                \n    if len(topo_order) == n:\n        print(*(topo_order))\n    else:\n        print(-1)\n\nif __name__ == '__main__':\n    main()",
+  "parsed": true,
+  "model": "gemini-flash-lite-latest",
+  "genMs": 3950
+}

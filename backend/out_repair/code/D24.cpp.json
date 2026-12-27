@@ -1,0 +1,6 @@
+{
+  "code": "#include <iostream>\n#include <vector>\n#include <algorithm>\n\nusing namespace std;\n\nint main() {\n    ios_base::sync_with_stdio(false);\n    cin.tie(NULL);\n    \n    int m, n;\n    if (!(cin >> m >> n)) return 0;\n    \n    vector<vector<int>> grid(m, vector<int>(n));\n    for (int i = 0; i < m; ++i) {\n        for (int j = 0; j < n; ++j) {\n            cin >> grid[i][j];\n        }\n    }\n    \n    vector<vector<int>> dp(m, vector<int>(n));\n    dp[0][0] = grid[0][0];\n    \n    for (int i = 1; i < m; ++i) {\n        dp[i][0] = dp[i - 1][0] + grid[i][0];\n    }\n    \n    for (int j = 1; j < n; ++j) {\n        dp[0][j] = dp[0][j - 1] + grid[0][j];\n    }\n    \n    for (int i = 1; i < m; ++i) {\n        for (int j = 1; j < n; ++j) {\n            dp[i][j] = grid[i][j] + min(dp[i - 1][j], dp[i][j - 1]);\n        }\n    }\n    \n    cout << dp[m - 1][n - 1] << \"\\n\";\n    \n    return 0;\n}",
+  "parsed": true,
+  "model": "gemini-flash-lite-latest",
+  "genMs": 66003
+}

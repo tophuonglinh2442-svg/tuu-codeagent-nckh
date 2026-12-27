@@ -1,0 +1,6 @@
+{
+  "code": "import sys\n\ndef main():\n    input_data = sys.stdin.read().split()\n    if not input_data:\n        return\n    \n    n = int(input_data[0])\n    target = int(input_data[1])\n    \n    nums = []\n    for i in range(2, 2 + n):\n        nums.append(int(input_data[i]))\n        \n    num_map = {}\n    \n    for i in range(n):\n        current_num = nums[i]\n        complement = target - current_num\n        \n        if complement in num_map:\n            print(f\"{num_map[complement]} {i}\")\n            return\n            \n        num_map[current_num] = i\n\nif __name__ == '__main__':\n    main()",
+  "parsed": true,
+  "model": "gemini-flash-lite-latest",
+  "genMs": 8971
+}

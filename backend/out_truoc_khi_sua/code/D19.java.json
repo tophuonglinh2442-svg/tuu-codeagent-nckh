@@ -1,0 +1,6 @@
+{
+  "code": "import java.util.Scanner;\n\npublic class Main {\n    public static void main(String[] args) {\n        Scanner scanner = new Scanner(System.in);\n        if (!scanner.hasNextInt()) {\n            return;\n        }\n        int n = scanner.nextInt();\n        int c = scanner.nextInt();\n        int[] w = new int[n];\n        int[] v = new int[n];\n        for (int i = 0; i < n; i++) {\n            w[i] = scanner.nextInt();\n            v[i] = scanner.nextInt();\n        }\n        scanner.close();\n        int[] dp = new int[c + 1];\n        for (int i = 0; i < n; i++) {\n            int weight = w[i];\n            int value = v[i];\n            for (int j = c; j >= weight; j--) {\n                if (dp[j - weight] + value > dp[j]) {\n                    dp[j] = dp[j - weight] + value;\n                }\n            }\n        }\n        System.out.println(dp[c]);\n    }\n}",
+  "parsed": true,
+  "model": "gemini-flash-lite-latest",
+  "genMs": 3593
+}

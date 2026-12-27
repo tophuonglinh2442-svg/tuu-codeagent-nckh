@@ -1,0 +1,6 @@
+{
+  "code": "const readline = require('readline');\n\nconst rl = readline.createInterface({\n  input: process.stdin,\n  output: process.stdout\n});\n\nrl.question('', (s) => {\n  const cleaned = s.toLowerCase().replace(/[^a-z0-9]/g, '');\n  const reversed = cleaned.split('').reverse().join('');\n  \n  if (cleaned === reversed) {\n    console.log('YES');\n  } else {\n    console.log('NO');\n  }\n  \n  rl.close();\n});",
+  "parsed": true,
+  "model": "gemini-flash-lite-latest",
+  "genMs": 9212
+}

@@ -1,0 +1,6 @@
+{
+  "code": "#include <iostream>\n\nusing namespace std;\n\nlong long calculateFibonacci(int n) {\n    if (n == 0) {\n        return 0;\n    }\n    if (n == 1) {\n        return 1;\n    }\n    long long prev2 = 0;\n    long long prev1 = 1;\n    long long current = 0;\n    for (int i = 2; i <= n; ++i) {\n        current = prev1 + prev2;\n        prev2 = prev1;\n        prev1 = current;\n    }\n    return current;\n}\n\nint main() {\n    ios_base::sync_with_stdio(false);\n    cin.tie(NULL);\n    int n;\n    if (cin >> n) {\n        long long result = calculateFibonacci(n);\n        cout << result << \"\\n\";\n    }\n    return 0;\n}",
+  "parsed": true,
+  "model": "gemini-flash-lite-latest",
+  "genMs": 25897
+}

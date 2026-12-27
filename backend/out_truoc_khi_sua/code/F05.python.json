@@ -1,0 +1,6 @@
+{
+  "code": "import sys\n\ndef main():\n    raw_input_str = sys.stdin.readline()\n    cleaned_chars = []\n    for char in raw_input_str:\n        if char.isalnum():\n            cleaned_chars.append(char.lower())\n    filtered_str = \"\".join(cleaned_chars)\n    reversed_str = filtered_str[::-1]\n    if filtered_str == reversed_str:\n        print(\"YES\")\n    else:\n        print(\"NO\")\n\nif __name__ == \"__main__\":\n    main()",
+  "parsed": true,
+  "model": "gemini-flash-lite-latest",
+  "genMs": 5632
+}

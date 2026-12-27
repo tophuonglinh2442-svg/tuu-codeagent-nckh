@@ -1,0 +1,6 @@
+{
+  "code": "const readline = require('readline');\n\nconst rl = readline.createInterface({\n  input: process.stdin,\n  output: process.stdout\n});\n\nfunction fib(n) {\n  if (n === 0) {\n    return 0;\n  }\n  if (n === 1) {\n    return 1;\n  }\n  return fib(n - 1) + fib(n - 2);\n}\n\nrl.question('', (answer) => {\n  const n = parseInt(answer.trim(), 10);\n  const result = fib(n);\n  console.log(result);\n  rl.close();\n});",
+  "parsed": true,
+  "model": "gemini-flash-lite-latest",
+  "genMs": 3520
+}

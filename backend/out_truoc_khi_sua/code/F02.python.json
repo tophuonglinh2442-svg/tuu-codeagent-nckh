@@ -1,0 +1,6 @@
+{
+  "code": "import sys\n\ndef main():\n    input_data = sys.stdin.read().split()\n    if not input_data:\n        return\n    n = int(input_data[0])\n    prices = [int(x) for x in input_data[1:]]\n    min_price = float('inf')\n    max_profit = 0\n    for price in prices:\n        if price < min_price:\n            min_price = price\n        current_profit = price - min_price\n        if current_profit > max_profit:\n            max_profit = current_profit\n    print(max_profit)\n\nif __name__ == '__main__':\n    main()",
+  "parsed": true,
+  "model": "gemini-flash-lite-latest",
+  "genMs": 7219
+}

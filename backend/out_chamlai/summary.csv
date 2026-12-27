@@ -1,0 +1,9 @@
+﻿group,lang,problems,compilationRateFirstTry,compilationRate,testPassRate,problemPassRate
+"ALL","cpp","50","92.0","92.0","92.1","92.0"
+"basic","cpp","20","100.0","100.0","100.0","100.0"
+"medium","cpp","20","90.0","90.0","90.1","90.0"
+"advanced","cpp","10","80.0","80.0","81.0","80.0"
+"dp","cpp","15","93.3","93.3","94.6","93.3"
+"foundation","cpp","10","100.0","100.0","100.0","100.0"
+"graph","cpp","14","78.6","78.6","79.5","78.6"
+"tree","cpp","11","100.0","100.0","100.0","100.0"

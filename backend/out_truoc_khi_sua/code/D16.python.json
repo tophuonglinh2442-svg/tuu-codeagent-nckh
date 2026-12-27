@@ -1,0 +1,6 @@
+{
+  "code": "import sys\n\ndef main():\n    input_data = sys.stdin.read().strip()\n    if not input_data:\n        return\n    n = int(input_data)\n    if n == 0:\n        print(0)\n        return\n    if n == 1:\n        print(1)\n        return\n    a = 0\n    b = 1\n    for _ in range(2, n + 1):\n        c = a + b\n        a = b\n        b = c\n    print(b)\n\nif __name__ == '__main__':\n    main()",
+  "parsed": true,
+  "model": "gemini-flash-lite-latest",
+  "genMs": 44732
+}

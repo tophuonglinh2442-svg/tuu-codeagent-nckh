@@ -1,0 +1,6 @@
+{
+  "code": "const readline = require('readline');\n\nconst rl = readline.createInterface({\n  input: process.stdin,\n  output: process.stdout\n});\n\nlet lines = [];\n\nrl.on('line', (line) => {\n  if (line.trim() !== '') {\n    lines.push(line.trim());\n  });\n\nrl.on('close', () => {\n  if (lines.length === 0) return;\n  \n  let index = 0;\n  let firstLine = lines[index++].split(/\\s+/);\n  let N = parseInt(firstLine[0]);\n  let M = parseInt(firstLine[1]);\n  \n  let adj = Array.from({ length: N + 1 }, () => []);\n  \n  for (let i = 0; i < M; i++) {\n    let edge = lines[index++].split(/\\s+/);\n    let u = parseInt(edge[0]);\n    let v = parseInt(edge[1]);\n    adj[u].push(v);\n    adj[v].push(u);\n  }\n  \n  let lastLine = lines[index++].split(/\\s+/);\n  let A = parseInt(lastLine[0]);\n  let B = parseInt(lastLine[1]);\n  \n  let dist = {};\n  let queue = [A];\n  \n  dist[A] = 0;\n  \n  let head = 0;\n  while (head < queue.length) {\n    let u = queue[head++];\n    \n    if (u === B) {\n      break;\n    }\n    \n    for (let v of adj[u]) {\n      if (dist[v] === undefined) {\n        dist[v] = dist[u] + 1;\n        queue.push(v);\n      }\n    }\n  }\n  \n  if (dist[B] !== undefined) {\n    console.log(dist[B]);\n  } else {\n    console.log(-1);\n  }\n});",
+  "parsed": true,
+  "model": "gemini-flash-lite-latest",
+  "genMs": 6968
+}

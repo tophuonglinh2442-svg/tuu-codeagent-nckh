@@ -1,0 +1,6 @@
+{
+  "code": "import java.util.Scanner;\n\npublic class Main {\n    public static void main(String[] args) {\n        Scanner scanner = new Scanner(System.in);\n        long n = scanner.nextLong();\n        scanner.close();\n        boolean result = isPowerOfTwo(n);\n        if (result) {\n            System.out.println(\"YES\");\n        } else {\n            System.out.println(\"NO\");\n        }\n    }\n\n    public static boolean isPowerOfTwo(long n) {\n        if (n <= 0) {\n            return false;\n        }\n        if (n == 1) {\n            return true;\n        }\n        if (n % 2 != 0) {\n            return false;\n        }\n        return isPowerOfTwo(n / 2);\n    }\n}",
+  "parsed": true,
+  "model": "gemini-flash-lite-latest",
+  "genMs": 44791
+}

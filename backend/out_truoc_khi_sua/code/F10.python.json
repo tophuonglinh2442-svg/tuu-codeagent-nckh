@@ -1,0 +1,6 @@
+{
+  "code": "def generateParenthesis(n: int) -> list[str]:\n    result = []\n    def backtrack(current: str, open_count: int, close_count: int):\n        if len(current) == 2 * n:\n            result.append(current)\n            return\n        if open_count < n:\n            backtrack(current + '(', open_count + 1, close_count)\n        if close_count < open_count:\n            backtrack(current + ')', open_count, close_count + 1)\n    backtrack(\"\", 0, 0)\n    return result\n\nif __name__ == '__main__':\n    import sys\n    input_data = sys.stdin.read().strip()\n    if input_data:\n        n = int(input_data)\n        ans = generateParenthesis(n)\n        for s in ans:\n            print(s)",
+  "parsed": true,
+  "model": "gemini-flash-lite-latest",
+  "genMs": 8195
+}

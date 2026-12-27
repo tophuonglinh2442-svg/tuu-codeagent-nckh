@@ -1,0 +1,6 @@
+{
+  "code": "import sys\n\ndef solve():\n    input_data = sys.stdin.read().split()\n    if not input_data:\n        return\n    n = int(input_data[0])\n    arr = [int(x) for x in input_data[1:n+1]]\n    \n    dp = [1] * n\n    parent = [-1] * n\n    \n    max_len = 1\n    end_index = 0\n    \n    for i in range(n):\n        for j in range(i):\n            if arr[i] > arr[j] and dp[i] < dp[j] + 1:\n                dp[i] = dp[j] + 1\n                parent[i] = j\n        if dp[i] > max_len:\n            max_len = dp[i]\n            end_index = i\n            \n    lis = []\n    curr = end_index\n    while curr != -1:\n        lis.append(arr[curr])\n        curr = parent[curr]\n        \n    lis.reverse()\n    \n    print(max_len)\n    print(*(lis))\n\nif __name__ == '__main__':\n    solve()",
+  "parsed": true,
+  "model": "gemini-flash-lite-latest",
+  "genMs": 3700
+}

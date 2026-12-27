@@ -1,0 +1,6 @@
+{
+  "code": "#include <iostream>\n#include <vector>\n#include <queue>\n\nusing namespace std;\n\nint main() {\n    ios_base::sync_with_stdio(false);\n    cin.tie(NULL);\n    int n, m;\n    if (!(cin >> n >> m)) return 0;\n    vector<vector<int>> adj(n + 1);\n    vector<int> in_degree(n + 1, 0);\n    for (int i = 0; i < m; ++i) {\n        int u, v;\n        cin >> u >> v;\n        adj[u].push_back(v);\n        in_degree[v]++;\n    }\n    priority_queue<int, vector<int>, greater<int>> pq;\n    for (int i = 1; i <= n; ++i) {\n        if (in_degree[i] == 0) {\n            pq.push(i);\n        }\n    }\n    vector<int> topo;\n    while (!pq.empty()) {\n        int u = pq.top();\n        pq.pop();\n        topo.push_back(u);\n        for (int v : adj[u]) {\n            in_degree[v]--;\n            if (in_degree[v] == 0) {\n                pq.push(v);\n            }\n        }\n    }\n    if ((int)topo.size() < n) {\n        cout << -1 << \"\\n\";\n    } else {\n        for (int i = 0; i < n; ++i) {\n            cout << topo[i] << (i == n - 1 ? \"\" : \" \");\n        }\n        cout << \"\\n\";\n    }\n    return 0;\n}",
+  "parsed": true,
+  "model": "gemini-flash-lite-latest",
+  "genMs": 9289
+}

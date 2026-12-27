@@ -1,0 +1,6 @@
+{
+  "code": "import java.util.Scanner;\n\npublic class Main {\n    public static void main(String[] args) {\n        Scanner scanner = new Scanner(System.in);\n        if (!scanner.hasNextLine()) {\n            return;\n        }\n        String s = scanner.nextLine();\n        if (!scanner.hasNextLine()) {\n            return;\n        }\n        String t = scanner.nextLine();\n        scanner.close();\n        \n        if (s.length() != t.length()) {\n            System.out.println(\"NO\");\n            return;\n        }\n        \n        int[] count = new int[256];\n        for (int i = 0; i < s.length(); i++) {\n            count[s.charAt(i)]++;\n            count[t.charAt(i)]--;\n        }\n        \n        boolean isAnagram = true;\n        for (int i = 0; i < 256; i++) {\n            if (count[i] != 0) {\n                isAnagram = false;\n                break;\n            }\n        }\n        \n        if (isAnagram) {\n            System.out.println(\"YES\");\n        } else {\n            System.out.println(\"NO\");\n        }\n    }\n}",
+  "parsed": true,
+  "model": "gemini-flash-lite-latest",
+  "genMs": 30602
+}

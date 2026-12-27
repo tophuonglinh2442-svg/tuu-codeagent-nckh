@@ -1,0 +1,6 @@
+{
+  "code": "const readline = require('readline');\nconst rl = readline.createInterface({\n  input: process.stdin,\n  output: process.stdout\n});\nlet inputLines = [];\nrl.on('line', (line) => {\n  inputLines.push(line.trim());\n});\nrl.on('close', () => {\n  if (inputLines.length < 2) {\n    process.exit(0);\n  }\n  let n = parseInt(inputLines[0]);\n  let arr = inputLines[1].split(/\\s+/).map(Number);\n  let sum = 0;\n  let max = arr[0];\n  for (let i = 0; i < n; i++) {\n    sum += arr[i];\n    if (arr[i] > max) {\n      max = arr[i];\n    }\n  }\n  console.log(sum + \" \" + max);\n});",
+  "parsed": true,
+  "model": "gemini-flash-lite-latest",
+  "genMs": 17879
+}

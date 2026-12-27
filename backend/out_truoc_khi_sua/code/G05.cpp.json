@@ -1,0 +1,6 @@
+{
+  "code": "#iostream#\n#vector#\n\nusing namespace std;\n\nbool dfs(int u, int p, const vector<vector<int>>& adj, vector<bool>& visited) {\n    visited[u] = true;\n    for (int v : adj[u]) {\n        if (v == p) {\n            continue;\n        }\n        if (visited[v]) {\n            return true;\n        }\n        if (dfs(v, u, adj, visited)) {\n            return true;\n        }\n    }\n    return false;\n}\n\nint main() {\n    ios_base::sync_with_stdio(false);\n    cin.tie(NULL);\n    int n, m;\n    if (!(cin >> n >> m)) {\n        return 0;\n    }\n    vector<vector<int>> adj(n + 1);\n    for (int i = 0; i < m; ++i) {\n        int u, v;\n        cin >> u >> v;\n        adj[u].push_back(v);\n        adj[v].push_back(u);\n    }\n    vector<bool> visited(n + 1, false);\n    bool has_cycle = false;\n    for (int i = 1; i <= n; ++i) {\n        if (!visited[i]) {\n            if (dfs(i, -1, adj, visited)) {\n                has_cycle = true;\n                break;\n            }\n        }\n    }\n    if (has_cycle) {\n        cout << \"YES\\n\";\n    } else {\n        cout << \"NO\\n\";\n    }\n    return 0;\n}",
+  "parsed": true,
+  "model": "gemini-flash-lite-latest",
+  "genMs": 34454
+}

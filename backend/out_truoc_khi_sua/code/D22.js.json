@@ -1,0 +1,6 @@
+{
+  "code": "const readline = require('readline');\n\nconst rl = readline.createInterface({\n  input: process.stdin,\n  output: process.stdout\n});\n\nlet lines = [];\n\nrl.on('line', (line) => {\n  lines.push(line.trim());\n  if (lines.length === 2) {\n    rl.close();\n    solve(lines[0], lines[1]);\n  }\n});\n\nfunction solve(A, B) {\n  const m = A.length;\n  const n = B.length;\n  const dp = Array.from({ length: m + 1 }, () => Array(n + 1).fill(0));\n  \n  for (let i = 1; i <= m; i++) {\n    for (let j = 1; j <= n; j++) {\n      if (A[i - 1] === B[j - 1]) {\n        dp[i][j] = dp[i - 1][j - 1] + 1;\n      } else {\n        dp[i][j] = Math.max(dp[i - 1][j], dp[i][j - 1]);\n      }\n    }\n  }\n  \n  console.log(dp[m][n]);\n}",
+  "parsed": true,
+  "model": "gemini-flash-lite-latest",
+  "genMs": 7867
+}

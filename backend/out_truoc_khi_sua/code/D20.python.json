@@ -1,0 +1,6 @@
+{
+  "code": "import sys\n\ndef solve():\n    input_data = sys.stdin.read().split()\n    if not input_data:\n        return\n    \n    n = int(input_data[0])\n    s = int(input_data[1])\n    coins = []\n    for i in range(2, 2 + n):\n        coins.append(int(input_data[i]))\n    \n    dp = [float('inf')] * (s + 1)\n    dp[0] = 0\n    \n    for i in range(1, s + 1):\n        for coin in coins:\n            if i - coin >= 0:\n                if dp[i - coin] + 1 < dp[i]:\n                    dp[i] = dp[i - coin] + 1\n                    \n    if dp[s] == float('inf'):\n        print(-1)\n    else:\n        print(dp[s])\n\nif __name__ == '__main__':\n    solve()",
+  "parsed": true,
+  "model": "gemini-flash-lite-latest",
+  "genMs": 49683
+}

@@ -1,0 +1,6 @@
+{
+  "code": "import java.util.Scanner;\n\npublic class Main {\n    public static void main(String[] args) {\n        Scanner scanner = new Scanner(System.in);\n        if (!scanner.hasNextLine()) {\n            return;\n        }\n        String A = scanner.nextLine();\n        if (!scanner.hasNextLine()) {\n            return;\n        }\n        String B = scanner.nextLine();\n        int n = A.length();\n        int m = B.length();\n        int[][] dp = new int[n + 1][m + 1];\n        for (int i = 0; i <= n; i++) {\n            dp[i][0] = i;\n        }\n        for (int j = 0; j <= m; j++) {\n            dp[0][j] = j;\n        }\n        for (int i = 1; i <= n; i++) {\n            for (int j = 1; j <= m; j++) {\n                if (A.charAt(i - 1) == B.charAt(j - 1)) {\n                    dp[i][j] = dp[i - 1][j - 1];\n                } else {\n                    int insertCost = dp[i][j - 1];\n                    int deleteCost = dp[i - 1][j];\n                    int replaceCost = dp[i - 1][j - 1];\n                    int minCost = Math.min(insertCost, deleteCost);\n                    dp[i][j] = 1 + Math.min(minCost, replaceCost);\n                }\n            }\n        }\n        System.out.println(dp[n][m]);\n    }\n}",
+  "parsed": true,
+  "model": "gemini-flash-lite-latest",
+  "genMs": 8844
+}

@@ -1,0 +1,6 @@
+{
+  "code": "#include <iostream>\n#include <vector>\n#include <algorithm>\n\nusing namespace std;\n\nint main() {\n    ios_base::sync_with_stdio(false);\n    cin.tie(NULL);\n    int n;\n    int c;\n    cin >> n >> c;\n    vector<int> w(n);\n    vector<int> v(n);\n    for (int i = 0; i < n; ++i) {\n        cin >> w[i] >> v[i];\n    }\n    vector<int> dp(c + 1, 0);\n    for (int i = 0; i < n; ++i) {\n        for (int j = c; j >= w[i]; --j) {\n            dp[j] = max(dp[j], dp[j - w[i]] + v[i]);\n        }\n    }\n    cout << dp[c] << \"\\n\";\n    return 0;\n}",
+  "parsed": true,
+  "model": "gemini-flash-lite-latest",
+  "genMs": 22828
+}

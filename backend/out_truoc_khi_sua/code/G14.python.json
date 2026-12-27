@@ -1,0 +1,6 @@
+{
+  "code": "import sys\n\nsys.setrecursionlimit(200000)\n\n\ndef solve():\n    input_data = sys.stdin.read().split()\n    if not input_data:\n        return\n    n = int(input_data[0])\n    m = int(input_data[1])\n    adj = [[] for _ in range(n + 1)]\n    idx = 2\n    for _ in range(m):\n        u = int(input_data[idx])\n        v = int(input_data[idx + 1])\n        adj[u].append(v)\n        adj[v].append(u)\n        idx += 2\n\n    tin = [-1] * (n + 1)\n    low = [-1] * (n + 1)\n    timer = 0\n    bridges = []\n\n    def dfs(u, p):\n        nonlocal timer\n        tin[u] = low[u] = timer\n        timer += 1\n        for v in adj[u]:\n            if v == p:\n                continue\n            if tin[v] != -1:\n                low[u] = min(low[u], tin[v])\n            else:\n                dfs(v, u)\n                low[u] = min(low[u], low[v])\n                if low[v] > tin[u]:\n                    u_c, v_c = min(u, v), max(u, v)\n                    bridges.append((u_c, v_c))\n\n    for i in range(1, n + 1):\n        if tin[i] == -1:\n            dfs(i, -1)\n\n    bridges.sort()\n    print(len(bridges))\n    for b in bridges:\n        print(f\"{b[0]} {b[1]}\")\n\n\nif __name__ == '__main__':\n    solve()",
+  "parsed": true,
+  "model": "gemini-flash-lite-latest",
+  "genMs": 6489
+}

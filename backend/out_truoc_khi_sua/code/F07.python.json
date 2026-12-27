@@ -1,0 +1,6 @@
+{
+  "code": "import sys\n\ndef fibonacci(n):\n    if n == 0:\n        return 0\n    if n == 1:\n        return 1\n    return fibonacci(n - 1) + fibonacci(n - 2)\n\ndef main():\n    input_data = sys.stdin.read().strip()\n    if not input_data:\n        return\n    n = int(input_data)\n    result = fibonacci(n)\n    print(result)\n\nif __name__ == '__main__':\n    main()",
+  "parsed": true,
+  "model": "gemini-flash-lite-latest",
+  "genMs": 3018
+}

@@ -1,0 +1,6 @@
+{
+  "code": "import sys\n\ndef solve():\n    input_data = sys.stdin.read().split()\n    if not input_data:\n        return\n    n = int(input_data[0])\n    cost = [int(x) for x in input_data[1:]]\n    if n == 0:\n        print(0)\n        return\n    if n == 1:\n        print(cost[0])\n        return\n    dp = [0] * n\n    dp[0] = cost[0]\n    dp[1] = cost[1]\n    for i in range(2, n):\n        dp[i] = cost[i] + min(dp[i - 1], dp[i - 2])\n    result = min(dp[n - 1], dp[n - 2])\n    print(result)\n\nif __name__ == '__main__':\n    solve()",
+  "parsed": true,
+  "model": "gemini-flash-lite-latest",
+  "genMs": 7054
+}

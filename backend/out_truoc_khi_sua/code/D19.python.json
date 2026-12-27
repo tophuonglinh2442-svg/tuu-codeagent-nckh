@@ -1,0 +1,6 @@
+{
+  "code": "import sys\n\ndef solve():\n    input_data = sys.stdin.read().split()\n    if not input_data:\n        return\n    \n    n = int(input_data[0])\n    capacity = int(input_data[1])\n    \n    weights = []\n    values = []\n    \n    index = 2\n    for _ in range(n):\n        weights.append(int(input_data[index]))\n        values.append(int(input_data[index + 1]))\n        index += 2\n        \n    dp = [0] * (capacity + 1)\n    \n    for i in range(n):\n        w = weights[i]\n        v = values[i]\n        for j in range(capacity, w - 1, -1):\n            if dp[j - w] + v > dp[j]:\n                dp[j] = dp[j - w] + v\n                \n    print(dp[capacity])\n\nif __name__ == '__main__':\n    solve()",
+  "parsed": true,
+  "model": "gemini-flash-lite-latest",
+  "genMs": 18955
+}

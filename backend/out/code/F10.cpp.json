@@ -1,0 +1,6 @@
+{
+  "code": "#include <iostream>\n#include <vector>\n#include <string>\n\nusing namespace std;\n\nvoid backtrack(string current, int open, int n, vector<string>& result) {\n    if (current.length() == 2 * n) {\n        result.push_back(current);\n        return;\n    }\n    if (open < n) {\n        backtrack(current + \"(\", open + 1, n, result);\n    }\n    if (current.length() - open < open) {\n        backtrack(current + \")\", open, n, result);\n    }\n}\n\nint main() {\n    ios_base::sync_with_stdio(false);\n    cin.tie(NULL);\n    int n;\n    if (!(cin >> n)) return 0;\n    vector<string> result;\n    backtrack(\"\", 0, n, result);\n    for (size_t i = 0; i < result.size(); ++i) {\n        cout << result[i] << \"\\n\";\n    }\n    return 0;\n}",
+  "parsed": true,
+  "model": "gemini-flash-lite-latest",
+  "genMs": 3599
+}

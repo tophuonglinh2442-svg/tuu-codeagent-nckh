@@ -1,0 +1,6 @@
+{
+  "code": "const readline = require('readline');\n\nconst rl = readline.createInterface({\n  input: process.stdin,\n  output: process.stdout\n});\n\nlet lines = [];\n\nrl.on('line', (line) => {\n  if (line.trim() !== '') {\n    lines.push(line.trim());\n  }\n});\n\nrl.on('close', () => {\n  if (lines.length === 0) return;\n  \n  const [N, C] = lines[0].split(/\\s+/).map(Number);\n  const weights = [];\n  const values = [];\n  \n  for (let i = 1; i <= N; i++) {\n    const [w, v] = lines[i].split(/\\s+/).map(Number);\n    weights.push(w);\n    values.push(v);\n  }\n  \n  const dp = Array.from({ length: N + 1 }, () => Array(C + 1).fill(0));\n  \n  for (let i = 1; i <= N; i++) {\n    for (let w = 0; w <= C; w++) {\n      if (weights[i - 1] <= w) {\n        const include = values[i - 1] + dp[i - 1][w - weights[i - 1]];\n        const exclude = dp[i - 1][w];\n        dp[i][w] = Math.max(include, exclude);\n      } else {\n        dp[i][w] = dp[i - 1][w];\n      }\n    }\n  }\n  \n  console.log(dp[N][C]);\n});",
+  "parsed": true,
+  "model": "gemini-flash-lite-latest",
+  "genMs": 10187
+}

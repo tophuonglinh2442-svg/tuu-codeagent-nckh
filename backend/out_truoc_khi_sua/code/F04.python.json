@@ -1,0 +1,6 @@
+{
+  "code": "import sys\n\ndef main():\n    line = sys.stdin.readline()\n    s = line.strip()\n    reversed_s = s[::-1]\n    print(reversed_s)\n\nif __name__ == '__main__':\n    main()",
+  "parsed": true,
+  "model": "gemini-flash-lite-latest",
+  "genMs": 7238
+}

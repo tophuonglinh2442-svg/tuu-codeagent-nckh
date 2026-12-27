@@ -1,0 +1,6 @@
+{
+  "code": "#include <iostream>\n#include <vector>\n#include <algorithm>\n\nusing namespace std;\n\nint main() {\n    ios_base::sync_with_stdio(false);\n    cin.tie(NULL);\n    \n    int n;\n    long long c;\n    if (!(cin >> n >> c)) return 0;\n    \n    vector<long long> w(n);\n    vector<int> v(n);\n    int sum_v = 0;\n    \n    for (int i = 0; i < n; ++i) {\n        cin >> w[i] >> v[i];\n        sum_v += v[i];\n    }\n    \n    const long long INF = 1e18;\n    vector<long long> dp(sum_v + 1, INF);\n    dp[0] = 0;\n    \n    for (int i = 0; i < n; ++i) {\n        for (int j = sum_v; j >= v[i]; --j) {\n            if (dp[j - v[i]] != INF) {\n                dp[j] = min(dp[j], dp[j - v[i]] + w[i]);\n            }\n        }\n    }\n    \n    int max_v = 0;\n    for (int j = 0; j <= sum_v; ++j) {\n        if (dp[j] <= c) {\n            max_v = j;\n        }\n    }\n    \n    cout << max_v << \"\\n\";\n    \n    return 0;\n}",
+  "parsed": true,
+  "model": "gemini-flash-lite-latest",
+  "genMs": 11366
+}

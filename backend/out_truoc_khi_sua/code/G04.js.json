@@ -1,0 +1,6 @@
+{
+  "code": "const readline = require('readline');\n\nconst rl = readline.createInterface({\n  input: process.stdin,\n  output: process.stdout\n});\n\nlet lines = [];\n\nrl.on('line', (line) => {\n  if (line.trim() !== '') {\n    lines.push(line.trim());\n  }\n});\n\nrl.on('close', () => {\n  if (lines.length === 0) return;\n  \n  let firstLine = lines[0].split(/\\s+/);\n  let N = parseInt(firstLine[0]);\n  let M = parseInt(firstLine[1]);\n  \n  let adj = {};\n  for (let i = 1; i <= N; i++) {\n    adj[i] = [];\n  }\n  \n  for (let i = 1; i <= M; i++) {\n    let parts = lines[i].split(/\\s+/);\n    let u = parseInt(parts[0]);\n    let v = parseInt(parts[1]);\n    adj[u].push(v);\n    adj[v].push(u);\n  }\n  \n  let lastLine = lines[lines.length - 1].split(/\\s+/);\n  let A = parseInt(lastLine[0]);\n  let B = parseInt(lastLine[1]);\n  \n  let visited = {};\n  let queue = [A];\n  visited[A] = true;\n  let found = false;\n  \n  while (queue.length > 0) {\n    let u = queue.shift();\n    if (u === B) {\n      found = true;\n      break;\n    }\n    for (let v of adj[u]) {\n      if (!visited[v]) {\n        visited[v] = true;\n        queue.push(v);\n      }\n    }\n  }\n  \n  if (found) {\n    console.log(\"YES\");\n  } else {\n    console.log(\"NO\");\n  }\n});",
+  "parsed": true,
+  "model": "gemini-flash-lite-latest",
+  "genMs": 3931
+}

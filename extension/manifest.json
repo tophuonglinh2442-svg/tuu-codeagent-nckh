@@ -1,0 +1,26 @@
+{
+  "manifest_version": 3,
+  "name": "TUU-CodeAgent",
+  "version": "2.5.0",
+  "description": "TUU-CodeAgent - Trợ lý lập trình thông minh: phân tích yêu cầu, sinh code, sửa lỗi và giải thích code.",
+  "permissions": ["storage"],
+  "host_permissions": ["http://localhost:3000/*"],
+  "action": {
+    "default_title": "Mở TUU-CodeAgent",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "32": "icons/icon32.png",
+      "48": "icons/icon48.png",
+      "128": "icons/icon128.png"
+    }
+  },
+  "background": {
+    "service_worker": "background.js"
+  },
+  "icons": {
+    "16": "icons/icon16.png",
+    "32": "icons/icon32.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  }
+}

@@ -1,0 +1,6 @@
+{
+  "code": "#include <iostream>\n#include <vector>\n#include <queue>\n\nusing namespace std;\n\nint main() {\n    ios_base::sync_with_stdio(false);\n    cin.tie(NULL);\n    \n    int n, m;\n    if (!(cin >> n >> m)) return 0;\n    \n    vector<vector<int>> adj(n + 1);\n    vector<int> in_degree(n + 1, 0);\n    \n    for (int i = 0; i < m; ++i) {\n        int u, v;\n        cin >> u >> v;\n        adj[u].push_back(v);\n        in_degree[v]++;\n    }\n    \n    queue<int> q;\n    for (int i = 1; i <= n; ++i) {\n        if (in_degree[i] == 0) {\n            q.push(i);\n        }\n    }\n    \n    int count = 0;\n    while (!q.empty()) {\n        int u = q.front();\n        q.pop();\n        count++;\n        \n        for (int v : adj[u]) {\n            in_degree[v]--;\n            if (in_degree[v] == 0) {\n                q.push(v);\n            }\n        }\n    }\n    \n    if (count == n) {\n        cout << \"YES\\n\";\n    } else {\n        cout << \"NO\\n\";\n    }\n    \n    return 0;\n}",
+  "parsed": true,
+  "model": "gemini-flash-lite-latest",
+  "genMs": 10259
+}

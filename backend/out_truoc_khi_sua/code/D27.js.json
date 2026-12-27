@@ -1,0 +1,6 @@
+{
+  "code": "const readline = require('readline');\n\nconst rl = readline.createInterface({\n  input: process.stdin,\n  output: process.stdout\n});\n\nlet inputLines = [];\n\nrl.on('line', (line) => {\n  inputLines.push(line.trim());\n});\n\nrl.on('close', () => {\n  if (inputLines.length < 2) {\n    process.exit(0);\n  }\n  \n  const A = inputLines[0];\n  const B = inputLines[1];\n  const m = A.length;\n  const n = B.length;\n  \n  let dp = Array.from(Array(m + 1), () => Array(n + 1).fill(0));\n  \n  for (let i = 1; i <= m; i++) {\n    for (let j = 1; j <= n; j++) {\n      if (A[i - 1] === B[j - 1]) {\n        dp[i][j] = dp[i - 1][j - 1] + 1;\n      } else {\n        dp[i][j] = Math.max(dp[i - 1][j], dp[i][j - 1]);\n      }\n    }\n  }\n  \n  let i = m;\n  let j = n;\n  let lcsArray = [];\n  \n  while (i > 0 && j > 0) {\n    if (A[i - 1] === B[j - 1]) {\n      lcsArray.push(A[i - 1]);\n      i--;\n      j--;\n    } else if (dp[i - 1][j] > dp[i][j - 1]) {\n      i--;\n    } else {\n      j--;\n    }\n  }\n  \n  lcsArray.reverse();\n  const lcsString = lcsArray.join('');\n  \n  console.log(dp[m][n]);\n  console.log(lcsString);\n});",
+  "parsed": true,
+  "model": "gemini-flash-lite-latest",
+  "genMs": 8217
+}

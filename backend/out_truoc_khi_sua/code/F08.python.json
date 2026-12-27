@@ -1,0 +1,6 @@
+{
+  "code": "import sys\n\ndef is_power_of_two(n: int) -> bool:\n    if n == 1:\n        return True\n    if n <= 0 or n % 2 != 0:\n        return False\n    return is_power_of_two(n // 2)\n\ndef main():\n    input_data = sys.stdin.read().strip()\n    if not input_data:\n        return\n    n = int(input_data)\n    result = is_power_of_two(n)\n    if result:\n        print(\"YES\")\n    else:\n        print(\"NO\")\n\nif __name__ == \"__main__\":\n    main()",
+  "parsed": true,
+  "model": "gemini-flash-lite-latest",
+  "genMs": 5978
+}

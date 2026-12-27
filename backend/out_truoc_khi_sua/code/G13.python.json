@@ -1,0 +1,6 @@
+{
+  "code": "import sys\n\ndef solve():\n    input_data = sys.stdin.read().split()\n    if not input_data:\n        return\n    \n    n = int(input_data[0])\n    m = int(input_data[1])\n    \n    edges = []\n    idx = 2\n    for _ in range(m):\n        u = int(input_data[idx])\n        v = int(input_data[idx+1])\n        w = int(input_data[idx+2])\n        edges.append((u, v, w))\n        idx += 3\n        \n    s = int(input_data[idx])\n    t = int(input_data[idx+1])\n    k = int(input_data[idx+2])\n    \n    inf = float('inf')\n    dist = [inf] * (n + 1)\n    dist[s] = 0\n    \n    for _ in range(k):\n        new_dist = list(dist)\n        for u, v, w in edges:\n            if dist[u] != inf:\n                if dist[u] + w < new_dist[v]:\n                    new_dist[v] = dist[u] + w\n        dist = new_dist\n        \n    if dist[t] == inf:\n        print(-1)\n    else:\n        print(dist[t])\n\nif __name__ == '__main__':\n    solve()",
+  "parsed": true,
+  "model": "gemini-flash-lite-latest",
+  "genMs": 7537
+}
